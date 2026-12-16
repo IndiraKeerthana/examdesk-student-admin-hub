@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Screens call only `src/services/api.ts`; each function names the REST endpoint it stands for. Why: swapping sample data for the Express backend must not touch screens.
+- Sample data lives in `src/mocks` (browser storage). Do not add Lovable Cloud tables unless the user asks. Why: the user's target backend is Node/Express/MongoDB.
+- Access, scoring and proctoring rules are pure functions in `src/lib/assessment-rules.ts`, tested in `src/test`. Why: the backend must repeat the same rules.
+- Signed-in areas are the pathless layouts `_student` and `_admin` with `ssr: false` and `requireRole`. Why: the session is in browser storage.
+- Query keys come from `src/lib/queries.ts`; pages use `useSuspenseQuery` inside the shell's Suspense.
+- Admin theme is the `theme-admin` class on `<html>`. Why: dialogs render outside the shell.

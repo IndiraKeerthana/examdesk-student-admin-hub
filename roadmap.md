@@ -1,5 +1,7 @@
 # Roadmap
-- [ ] Foundations: data types, rules, sample data, sign-in
-- [ ] Student area: home, academic year, assessments, exam with proctoring, results, performance, profile
-- [ ] Admin area: dashboard, assessments + questions + bulk upload, students, academic years, results, reports, proctoring logs, profile, settings
-- [ ] Tests for the rules and a run-through in the browser
+- [x] Foundations: data types, rules (tested), sample data, API layer, sign-in for both roles
+- [x] Landing page, student dashboard, admin dashboard (first versions)
+- [ ] Student: registration page, academic year page, assessments list with Start button, exam screen (fullscreen, timer, autosave, proctoring warnings), results list and detail, performance charts, profile
+- [ ] Admin: assessments + questions + bulk upload screens, students (search, filters, edit, activate, import), academic years, results with CSV download, reports, proctoring logs, profile, settings
+- [ ] Browser run-through of both roles
+Note: the data layer (src/services/api.ts) already supports all of the above; the screens are what remain.
